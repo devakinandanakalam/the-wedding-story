@@ -594,6 +594,16 @@ body.storyedit .collage .cell.sel .frame{outline:3px solid #ffd978}
 .se-copy p{font-size:22px!important}.se-copy button{padding:8px 18px;border-radius:999px;border:0;background:#ffd978;color:#5e1220;font:600 13px Cinzel,serif}
 html,body{background:#3b0b14}
 body.locked main,body.locked footer{opacity:1;transform:none}
+
+/* ===== laptop photo story: same format as the phone (title on top, photos below) ===== */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ .story{display:flex!important;flex-direction:column;align-items:center;height:100vh;padding:22px 40px 16px!important;text-align:center}
+ .story .shead{align-self:center;text-align:center}
+ .story .shead h2{font-size:clamp(44px,5.4vh,60px)}
+ .story .collage{flex:1;min-height:0;width:min(100%,calc((100vh - 180px) * 1.95),1150px);max-width:none;height:auto;margin:6px auto 0;gap:12px}
+ .story .sfoot{margin:10px 0 0;text-align:center;align-self:center}
+ .story .ssub{align-self:center}
+}
 </style>
 </head>
 <body class="locked">
@@ -1047,9 +1057,9 @@ $('#book2').addEventListener('click', e => {
 });
 
 // ===== photo story layout (editable) =====
-const STORY_DEFAULT = {"m":{"cols":6,"rows":8,"order":["DOOR","RINGHIM","SWING","RINGHER","BENCH","SCOOTER"],"items":{"DOOR":{"c":6,"r":3,"z":1,"x":50,"y":50,"w":1},"RINGHIM":{"c":2,"r":3,"z":1,"x":45,"y":0,"w":0},"SWING":{"c":2,"r":3,"z":1,"x":52,"y":80,"w":0},"RINGHER":{"c":2,"r":3,"z":1,"x":50,"y":20,"w":0},"BENCH":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1},"SCOOTER":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1}}},"d":{"cols":8,"rows":5,"order":["DOOR","RINGHIM","SWING","RINGHER","BENCH","SCOOTER"],"items":{"DOOR":{"c":4,"r":3,"z":1,"x":50,"y":50,"w":1},"RINGHIM":{"c":2,"r":3,"z":1,"x":45,"y":0,"w":0},"SWING":{"c":2,"r":5,"z":1,"x":52,"y":80,"w":0},"RINGHER":{"c":2,"r":2,"z":1,"x":50,"y":20,"w":0},"BENCH":{"c":2,"r":2,"z":1,"x":50,"y":50,"w":1},"SCOOTER":{"c":2,"r":2,"z":1,"x":50,"y":50,"w":1}}}};
+const STORY_DEFAULT = {"m":{"cols":6,"rows":8,"order":["DOOR","RINGHIM","SWING","RINGHER","BENCH","SCOOTER"],"items":{"DOOR":{"c":6,"r":3,"z":1,"x":50,"y":50,"w":1},"RINGHIM":{"c":2,"r":3,"z":1,"x":45,"y":0,"w":0},"SWING":{"c":2,"r":3,"z":1,"x":52,"y":80,"w":0},"RINGHER":{"c":2,"r":3,"z":1,"x":50,"y":20,"w":0},"BENCH":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1},"SCOOTER":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1}}},"d":{"cols":6,"rows":8,"order":["DOOR","RINGHIM","SWING","RINGHER","BENCH","SCOOTER"],"items":{"DOOR":{"c":6,"r":3,"z":1,"x":50,"y":50,"w":1},"RINGHIM":{"c":2,"r":3,"z":1,"x":45,"y":0,"w":0},"SWING":{"c":2,"r":3,"z":1,"x":52,"y":80,"w":0},"RINGHER":{"c":2,"r":3,"z":1,"x":50,"y":20,"w":0},"BENCH":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1},"SCOOTER":{"c":3,"r":2,"z":1,"x":50,"y":50,"w":1}}}};
 let STORY = JSON.parse(JSON.stringify(STORY_DEFAULT));
-try { const saved = JSON.parse(localStorage.getItem('nc_story_layout') || 'null'); if (saved && saved.m && saved.d) STORY = saved; } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem('nc_story_layout_v2') || 'null'); if (saved && saved.m && saved.d) STORY = saved; } catch (e) {}
 const coll = $('#collage'), cellsBy = {};
 coll.querySelectorAll('.cell').forEach(c => cellsBy[c.dataset.k] = c);
 let selK = null;
@@ -1079,7 +1089,7 @@ function applyStory() {
   requestAnimationFrame(sizeWhole);
   if (selK) $('#seName').textContent = `Photo ${L.order.indexOf(selK) + 1} of ${L.order.length} · zoom ${STORY[lmode()].items[selK].z.toFixed(2)}×`;
 }
-function saveStory() { try { localStorage.setItem('nc_story_layout', JSON.stringify(STORY)); } catch (e) {} }
+function saveStory() { try { localStorage.setItem('nc_story_layout_v2', JSON.stringify(STORY)); } catch (e) {} }
 coll.querySelectorAll('img').forEach(im => im.complete ? 0 : im.addEventListener('load', sizeWhole));
 addEventListener('resize', applyStory);
 applyStory();
